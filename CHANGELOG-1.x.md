@@ -1,6 +1,11 @@
 # CHANGELOG
 
 
+## vN.N.N
+* curator :: Fix promotion slots reverting on reorder or remove with react-final-form 7.0.1.
+* apollo :: Fix poll answers reverting on reorder or remove with react-final-form 7.0.1.
+
+
 ## v1.3.2
 * blocksmith :: prevent invalid links from being saved or pasted. Also handling undo/redo so they don't get restored
 * deps :: Unpin `final-form`, `final-form-arrays`, `react-final-form`. Fix Blocksmith `beforeSubmit` submit loop on final-form 5.0.1.
