@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { Button} from 'reactstrap';
-import { useField } from 'react-final-form';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { CreateModalButton, Icon, useFormContext, withPbj } from '@tmz-apps/cms-js/components/index.js';
@@ -9,8 +8,10 @@ import AnswerModal from '@tmz-apps/cms-js/plugins/apollo/components/poll-screen/
 
 export default function SortableAnswer(props) {
   const { editMode } = useFormContext();
-  const { id, index, onRemove, onUpdate, name: fieldName } = props;
-  const { input } = useField(fieldName);
+  // Read the answer from props, not useField. A per-item useField re-registers under a new
+  // name after move/remove, and react-final-form 7.0.1 then reseeds it from initialValues,
+  // undoing the reorder.
+  const { id, index, onRemove, onUpdate, answer } = props;
 
   const {
     attributes,
@@ -34,19 +35,14 @@ export default function SortableAnswer(props) {
   };
 
   const AnswerModalWithPbj = useMemo(() => {
-    if (!input.value || !input.value._schema) {
+    if (!answer._schema) {
       return null;
     }
-    const curie = schemaToCurie(input.value._schema);
-    return withPbj(AnswerModal, curie, input.value);
-  }, [input.value]);
+    const curie = schemaToCurie(answer._schema);
+    return withPbj(AnswerModal, curie, answer);
+  }, [answer]);
 
-  // Return early if input.value is not ready
-  if (!input.value) {
-    return null;
-  }
-
-  const { title, _schema } = input.value;
+  const { title, _schema } = answer;
   const curie = schemaToCurie(_schema);
 
   return (

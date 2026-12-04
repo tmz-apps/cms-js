@@ -57,8 +57,8 @@ export default function SortableAnswers() {
             <DndContext onDragEnd={handleDragEnd} sensors={sensors} collisionDetection={closestCenter}>
               <SortableContext items={items} strategy={verticalListSortingStrategy}>
                 <ul className="sortable-list">
-                  {fields.map((fname, index) => {
-                    const id = fields.value[index]._id;
+                  {fields.value.map((answer, index) => {
+                    const id = answer._id;
                     const handleRemove = () => fields.remove(index);
                     const handleUpdate = pbj => fields.update(index, pbj.toObject());
                     return (
@@ -66,8 +66,7 @@ export default function SortableAnswers() {
                         key={id}
                         id={id}
                         index={index}
-                        name={fname}
-                        pbjName="answers"
+                        answer={answer}
                         onDragEnd={handleDragEnd}
                         onRemove={handleRemove}
                         onUpdate={handleUpdate}
