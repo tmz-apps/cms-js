@@ -57,9 +57,8 @@ export default function SortableSlots() {
             <DndContext onDragEnd={handleDragEnd} sensors={sensors} collisionDetection={closestCenter}>
               <SortableContext items={items} strategy={verticalListSortingStrategy}>
                 <ul className="sortable-list">
-                  {fields.map((fname, index) => {
-                    const o = fields.value[index];
-                    const id = `${o.name}-${o.widget_ref}`;
+                  {fields.value.map((slot, index) => {
+                    const id = `${slot.name}-${slot.widget_ref}`;
                     const handleRemove = () => fields.remove(index);
                     const handleUpdate = pbj => fields.update(index, pbj.toObject());
                     return (
@@ -67,8 +66,7 @@ export default function SortableSlots() {
                         key={id}
                         id={id}
                         index={index}
-                        name={fname}
-                        pbjName="slots"
+                        slot={slot}
                         onDragEnd={handleDragEnd}
                         onRemove={handleRemove}
                         onUpdate={handleUpdate}

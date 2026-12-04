@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { Badge, Button } from 'reactstrap';
-import { useField } from 'react-final-form';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { CreateModalButton, Icon, useFormContext, withPbj } from '@tmz-apps/cms-js/components/index.js';
@@ -17,8 +16,10 @@ const renderingColors = {
 
 export default function SortableSlot(props) {
   const { editMode } = useFormContext();
-  const { id, index, onRemove, onUpdate, name: fieldName } = props;
-  const { input } = useField(fieldName);
+  // Read the slot from props, not useField. A per-item useField re-registers under a new
+  // name after move/remove, and react-final-form 7.0.1 then reseeds it from initialValues,
+  // undoing the reorder.
+  const { id, index, onRemove, onUpdate, slot } = props;
 
   const {
     attributes,
@@ -41,22 +42,17 @@ export default function SortableSlot(props) {
     transition,
   };
 
-  const { node: widget } = useNode(input.value?.widget_ref || null);
+  const { node: widget } = useNode(slot.widget_ref || null);
 
   const SlotModalWithPbj = useMemo(() => {
-    if (!input.value || !input.value._schema) {
+    if (!slot._schema) {
       return null;
     }
-    const curie = schemaToCurie(input.value._schema);
-    return withPbj(SlotModal, curie, input.value);
-  }, [input.value]);
+    const curie = schemaToCurie(slot._schema);
+    return withPbj(SlotModal, curie, slot);
+  }, [slot]);
 
-  // Return early if input.value is not ready
-  if (!input.value) {
-    return null;
-  }
-
-  const { name, widget_ref, rendering, _schema } = input.value;
+  const { name, widget_ref, rendering, _schema } = slot;
   const curie = schemaToCurie(_schema);
 
   return (
