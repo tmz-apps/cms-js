@@ -1,6 +1,10 @@
 # CHANGELOG
 
 
+## vN.N.N
+* bump workflow `actions/checkout` and `actions/setup-node` to latest versions.
+
+
 ## v1.3.3
 * curator :: Fix promotion slots reverting on reorder or remove with react-final-form 7.0.1.
 * apollo :: Fix poll answers reverting on reorder or remove with react-final-form 7.0.1.
