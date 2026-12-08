@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Field } from 'react-final-form';
 import { Card, CardBody, CardHeader } from 'reactstrap';
 import { DatePickerField, SwitchField, TextareaField, TextField } from '@tmz-apps/cms-js/components/index.js';
 import AdvertisingFields from '@tmz-apps/cms-js/plugins/common/components/advertising-fields/index.js';
@@ -12,8 +13,17 @@ import TimelinePickerField from '@tmz-apps/cms-js/plugins/curator/components/tim
 import PrimaryMediaField from '@tmz-apps/cms-js/plugins/curator/components/primary-media-field/index.js';
 
 export default function DetailsTab(props) {
-  const { node, formState } = props;
+  const { node, form, formState } = props;
   const schema = node.schema();
+  const hasVideoRef = schema.hasField('video_ref');
+  const isLiveBlog = !!formState.values.is_live_blog;
+
+  // video primary media is only allowed on live blogs
+  useEffect(() => {
+    if (hasVideoRef && !isLiveBlog) {
+      form.change('video_ref', undefined);
+    }
+  }, [isLiveBlog]);
 
   return (
     <>
@@ -32,10 +42,14 @@ export default function DetailsTab(props) {
             <DatePickerField name="expires_at" label="Expires At" />
           )}
 
-          {schema.hasField('video_ref') && formState.values.is_live_blog ? (
+          {hasVideoRef && isLiveBlog ? (
             <PrimaryMediaField />
           ) : (
-            <ImageAssetPickerField name="image_ref" label="Primary Image" />
+            <>
+              <ImageAssetPickerField name="image_ref" label="Primary Image" />
+              {/* keeps video_ref registered so clearing it is saved */}
+              {hasVideoRef && <Field name="video_ref" type="hidden" component="input" />}
+            </>
           )}
           <TextareaField name="description" label="Description" rows={5} />
 

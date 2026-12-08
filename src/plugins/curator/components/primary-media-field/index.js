@@ -40,25 +40,17 @@ export default function PrimaryMediaField() {
   const image = useField({ name: 'image_ref' }, formContext);
   const video = useField({ name: 'video_ref' }, formContext);
 
-  const change = (field, value) => {
-    field.input.onChange(value);
-    field.input.onBlur();
+  // there is one primary asset, so setting either type clears the other
+  const setMedia = (imageRef, videoRef) => {
+    image.input.onChange(imageRef);
+    image.input.onBlur();
+    video.input.onChange(videoRef);
+    video.input.onBlur();
   };
-
-  // the video wins when both are set, so picking a photo must drop the video
-  const handleSelectImage = (ref) => {
-    change(image, `${ref}`);
-    change(video, undefined);
-  };
-  const handleSelectVideo = (ref) => change(video, `${ref}`);
-  const handleClear = () => {
-    change(image, undefined);
-    change(video, undefined);
-  };
-  const handleRevert = () => {
-    change(image, image.meta.initial);
-    change(video, video.meta.initial);
-  };
+  const handleSelectImage = (ref) => setMedia(`${ref}`, undefined);
+  const handleSelectVideo = (ref) => setMedia(undefined, `${ref}`);
+  const handleClear = () => setMedia(undefined, undefined);
+  const handleRevert = () => setMedia(image.meta.initial, video.meta.initial);
 
   const videoRef = video.input.value;
   const mediaRef = videoRef || image.input.value;
