@@ -18,7 +18,7 @@ function VideoPreview(props) {
     <div className="mb-3">
       <a href={url} target="_blank" rel="noopener noreferrer" className="d-inline-block">
         {imageRef && <Media src={damUrl(imageRef, '16by9', 'sm')} alt="" width={250} className="d-block mb-1 border rounded-3" />}
-        {video ? video.get('title') : videoRef}
+        {video?.get('title') || videoRef}
       </a>
     </div>
   );
