@@ -9,9 +9,10 @@ import SlugField from '@tmz-apps/cms-js/plugins/ncr/components/slug-field/index.
 import SponsorPickerField from '@tmz-apps/cms-js/plugins/boost/components/sponsor-picker-field/index.js';
 import TaggableFields from '@tmz-apps/cms-js/plugins/common/components/taggable-fields/index.js';
 import TimelinePickerField from '@tmz-apps/cms-js/plugins/curator/components/timeline-picker-field/index.js';
+import PrimaryMediaField from '@tmz-apps/cms-js/plugins/curator/components/primary-media-field/index.js';
 
 export default function DetailsTab(props) {
-  const { node } = props;
+  const { node, formState } = props;
   const schema = node.schema();
 
   return (
@@ -31,7 +32,11 @@ export default function DetailsTab(props) {
             <DatePickerField name="expires_at" label="Expires At" />
           )}
 
-          <ImageAssetPickerField name="image_ref" label="Primary Image" />
+          {schema.hasField('video_ref') && formState.values.is_live_blog ? (
+            <PrimaryMediaField />
+          ) : (
+            <ImageAssetPickerField name="image_ref" label="Primary Image" />
+          )}
           <TextareaField name="description" label="Description" rows={5} />
 
           {schema.hasMixin('triniti:boost:mixin:sponsorable') && (
