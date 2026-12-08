@@ -5,19 +5,9 @@ import { expand } from '@gdbots/pbjx/pbjUrl.js';
 import { ActionButton, CreateModalButton, Icon, useField, useFormContext } from '@tmz-apps/cms-js/components/index.js';
 import damUrl from '@tmz-apps/cms-js/plugins/dam/damUrl.js';
 import useNode from '@tmz-apps/cms-js/plugins/ncr/components/useNode.js';
+import ImagePreview from '@tmz-apps/cms-js/plugins/curator/components/primary-media-field/ImagePreview.js';
 
 const PrimaryMediaModal = lazy(() => import('@tmz-apps/cms-js/plugins/curator/components/primary-media-field/PrimaryMediaModal.js'));
-
-function ImagePreview(props) {
-  const { imageRef } = props;
-  return (
-    <div className="d-block mb-3">
-      <a href={damUrl(imageRef)} target="_blank" rel="noopener noreferrer" className="hover-box-shadow d-inline-block rounded-3 overflow-hidden">
-        <Media src={damUrl(imageRef, '1by1', 'sm')} alt="" width={200} height={200} object className="rounded-3" />
-      </a>
-    </div>
-  );
-}
 
 function VideoPreview(props) {
   const { videoRef, url } = props;
@@ -73,7 +63,7 @@ export default function PrimaryMediaField() {
       )}
 
       {videoRef && <VideoPreview videoRef={videoRef} url={url} />}
-      {!videoRef && mediaRef && <ImagePreview imageRef={mediaNodeRef} />}
+      {!videoRef && mediaRef && <ImagePreview assetRef={mediaNodeRef} />}
       {!mediaRef && !editMode && <input className="form-control" readOnly value="No Primary Media selected" />}
 
       {editMode && (
