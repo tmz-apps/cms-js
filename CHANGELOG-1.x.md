@@ -3,6 +3,7 @@
 
 ## vN.N.N
 * bump workflow `actions/checkout` and `actions/setup-node` to latest versions.
+* plugins :: Mentionlink toggle placement change
 
 
 ## v1.3.3
