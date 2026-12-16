@@ -1,7 +1,7 @@
 # CHANGELOG
 
 
-## vN.N.N
+## v1.4.0
 * curator :: Liveblog timelines can use a photo or a video as Primary Media.
 * bump workflow `actions/checkout` and `actions/setup-node` to latest versions.
 * curator :: Mentionlink toggle placement change
