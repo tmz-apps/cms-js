@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 'checkout base'
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.base_ref }}
       - name: 'gather previous release config'
@@ -57,7 +57,7 @@ jobs:
 
           echo "BASE_VERSION=$base_version" >> "$GITHUB_ENV"
       - name: 'checkout head'
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
       - name: 'validate release candidate config'

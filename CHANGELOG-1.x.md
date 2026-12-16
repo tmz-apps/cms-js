@@ -1,6 +1,12 @@
 # CHANGELOG
 
 
+## v1.4.0
+* curator :: Liveblog timelines can use a photo or a video as Primary Media.
+* bump workflow `actions/checkout` and `actions/setup-node` to latest versions.
+* curator :: Mentionlink toggle placement change
+
+
 ## v1.3.3
 * curator :: Fix promotion slots reverting on reorder or remove with react-final-form 7.0.1.
 * apollo :: Fix poll answers reverting on reorder or remove with react-final-form 7.0.1.

@@ -65,6 +65,8 @@ export default function DetailsTab(props) {
         </CardBody>
       </Card>
 
+      <AdvertisingFields />
+
       <Card>
         <CardHeader>Related Galleries</CardHeader>
         <CardBody>
@@ -73,8 +75,6 @@ export default function DetailsTab(props) {
           <GalleryPickerField name="related_gallery_refs" label="Related Galleries" isMulti sortable />
         </CardBody>
       </Card>
-
-      <AdvertisingFields />
       <TaggableFields />
     </>
   );
