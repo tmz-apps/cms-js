@@ -31,6 +31,10 @@ export default function withNotificationModal(ModalFields) {
     const { values } = useFormState({ subscription: { values: true } });
     const contentStatus = values.content_ref && getContent(values.content_ref).get('status').getValue();
 
+    // skip withForm's reset on mount, it would wipe picklist defaults.
+    delegate.shouldReinitialize = false;
+    delegate.reinitialize = false;
+
     delegate.handleCreate = form.submit;
     delegate.handleSubmit = async (values) => {
       try {
