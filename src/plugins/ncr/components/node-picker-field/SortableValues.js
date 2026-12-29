@@ -16,7 +16,7 @@ import {
   verticalListSortingStrategy
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import pbjUrl from '@gdbots/pbjx/pbjUrl.js';
+import PermalinkIcon from '@tmz-apps/cms-js/plugins/ncr/components/permalink-icon/index.js';
 import { Icon, Loading } from '@tmz-apps/cms-js/components/index.js';
 import nodeUrl from '@tmz-apps/cms-js/plugins/ncr/nodeUrl.js'
 import useNode from '@tmz-apps/cms-js/plugins/ncr/components/useNode.js';
@@ -37,7 +37,6 @@ function SortableValue(props) {
     showImage = true,
     showLink = true,
     showType = false,
-    urlTemplate = 'view',
     onRemove
   } = props;
   const { node, pbjxError } = useNode(nodeRef);
@@ -68,15 +67,13 @@ function SortableValue(props) {
   let schema;
   let isPublishable = false;
   let internalUrl = null;
-  let externalUrl = null;
   let label;
 
   if (node) {
     status = `${node.get('status')}`;
     schema = node.schema();
     isPublishable = schema.hasMixin('gdbots:ncr:mixin:publishable');
-    internalUrl = nodeUrl(node, urlTemplate);
-    externalUrl = pbjUrl(node, 'canonical');
+    internalUrl = nodeUrl(node, 'view');
     label = node.get('tags')?.picker_label;
   } else {
     error = `${pbjxError}`.startsWith('NodeNotFound') ? `${nodeRef} not found.` : pbjxError;
@@ -126,11 +123,7 @@ function SortableValue(props) {
             {(isPublishable || status === 'deleted') && (
               <Badge pill className={`status-${status}`}>{status}</Badge>
             )}
-            {(showLink && externalUrl && (
-              <a href={externalUrl} rel="noopener noreferrer" target="_blank" className="m-1 ms-2 me-2">
-                <Icon imgSrc="external" size="sm" />
-              </a>
-            ))}
+            {showLink && <PermalinkIcon node={node} compact className="m-1 ms-2 me-2" />}
           </>
         )}
       </div>

@@ -1,10 +1,8 @@
 import React from 'react';
-import { Badge, Button, Col, Media, Row, Table } from 'reactstrap';
-import pbjUrl from '@gdbots/pbjx/pbjUrl.js';
+import { Badge, Col, Media, Row, Table } from 'reactstrap';
 import { aspectRatios } from '@tmz-apps/cms-js/plugins/dam/constants.js';
 import damUrl from '@tmz-apps/cms-js/plugins/dam/damUrl.js';
 import nodeUrl from '@tmz-apps/cms-js/plugins/ncr/nodeUrl.js';
-import { Icon } from '@tmz-apps/cms-js/components/index.js';
 import withBlockPreview from '@tmz-apps/cms-js/blocksmith/components/with-block-preview/index.js';
 
 function ImageBlockPreview(props) {
@@ -14,7 +12,6 @@ function ImageBlockPreview(props) {
   const imageUrl = damUrl(node.get('_id'), version, 'sm');
   const status = node.get('status').getValue();
   const internalUrl = nodeUrl(node, 'view');
-  const externalUrl = pbjUrl(node, 'canonical');
 
   return (
     <Row className="gx-2">
@@ -68,13 +65,6 @@ function ImageBlockPreview(props) {
           <tr>
             <th colSpan={2} className="nowrap ps-2 fs-5" scope="row">
               <Badge color="dark" className={`rounded-pill status-${status}`}>{status}</Badge>
-              {externalUrl && (
-                <a href={externalUrl} className="ms-2" target="_blank">
-                  <Button color="hover" tag="span" size="sm" className="mb-0 me-0 p-0" style={{ minHeight: 'initial' }}>
-                    <Icon imgSrc="external" alt="view" />
-                  </Button>
-                </a>
-              )}
             </th>
           </tr>
           </tbody>
