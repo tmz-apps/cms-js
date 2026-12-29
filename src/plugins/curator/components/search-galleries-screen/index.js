@@ -2,6 +2,7 @@ import React, { lazy } from 'react';
 import { Button, Card, Media, Table } from 'reactstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import SearchGalleriesSort from '@triniti/schemas/triniti/curator/enums/SearchGalleriesSort.js';
+import PermalinkIcon from '@tmz-apps/cms-js/plugins/ncr/components/permalink-icon/index.js';
 import { CreateModalButton, Icon, Loading, Pager, Screen, withForm } from '@tmz-apps/cms-js/components/index.js';
 import Collaborators from '@tmz-apps/cms-js/plugins/raven/components/collaborators/index.js';
 import damUrl from '@tmz-apps/cms-js/plugins/dam/damUrl.js';
@@ -89,11 +90,7 @@ function SearchGalleriesScreen(props) {
                           </Button>
                         </Link>
                       )}
-                      <a href={nodeUrl(node, 'canonical')} target="_blank" rel="noopener noreferrer">
-                        <Button color="hover" tag="span">
-                          <Icon imgSrc="external" alt="open" />
-                        </Button>
-                      </a>
+                      <PermalinkIcon node={node} />
                     </td>
                   </tr>
                 );

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Badge, Button, Card, CardBody, CardHeader, Spinner, Table } from 'reactstrap';
 import { Link } from 'react-router-dom';
+import PermalinkIcon from '@tmz-apps/cms-js/plugins/ncr/components/permalink-icon/index.js';
 import { Icon } from '@tmz-apps/cms-js/components/index.js';
 import nodeUrl from '@tmz-apps/cms-js/plugins/ncr/nodeUrl.js';
 import usePolicy from '@tmz-apps/cms-js/plugins/iam/components/usePolicy.js';
@@ -38,11 +39,7 @@ export default function MediaLiveCard(props) {
               </Button>
             </Link>
           )}
-          <a href={nodeUrl(node, 'canonical')} target="_blank" rel="noopener noreferrer">
-            <Button color="hover" tag="span">
-              <Icon imgSrc="external" alt="open" />
-            </Button>
-          </a>
+          <PermalinkIcon node={node} />
         </div>
       </CardHeader>
 

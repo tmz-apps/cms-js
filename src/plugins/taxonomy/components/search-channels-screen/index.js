@@ -2,6 +2,7 @@ import React, { lazy } from 'react';
 import { Button, Card, Table } from 'reactstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import SearchChannelsSort from '@triniti/schemas/triniti/taxonomy/enums/SearchChannelsSort.js';
+import PermalinkIcon from '@tmz-apps/cms-js/plugins/ncr/components/permalink-icon/index.js';
 import { CreateModalButton, Icon, Loading, Screen } from '@tmz-apps/cms-js/components/index.js';
 import Collaborators from '@tmz-apps/cms-js/plugins/raven/components/collaborators/index.js';
 import nodeUrl from '@tmz-apps/cms-js/plugins/ncr/nodeUrl.js';
@@ -55,11 +56,7 @@ function SearchChannelsScreen(props) {
                         </Button>
                       </Link>
                     )}
-                    <a href={nodeUrl(node, 'canonical')} target="_blank" rel="noopener noreferrer">
-                      <Button color="hover">
-                        <Icon imgSrc="external" alt="open" />
-                      </Button>
-                    </a>
+                    <PermalinkIcon node={node} />
                   </td>
                 </tr>
               );
