@@ -74,6 +74,11 @@ export default function DataSourceTab(props) {
             name="search_request._schema"
             label="Content Type"
             options={options}
+            // options are always 1-0-0 but a saved request has its schema's real version,
+            // so zero out minor/patch to find the matching option. the form value is unchanged.
+            // search-videos-request:1-0-0   -> 1-0-0, already matches "videos"
+            // search-articles-request:1-0-1 -> 1-0-0, now matches "articles"
+            format={value => (value ? value.replace(/-\d+-\d+$/, '-0-0') : '')}
           />
           {datasource && (
             <Suspense fallback={<Loading />}>

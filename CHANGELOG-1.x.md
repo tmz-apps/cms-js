@@ -1,6 +1,10 @@
 # CHANGELOG
 
 
+## vN.N.N
+* curator :: Fix widget data source content type showing the raw schema id after save.
+
+
 ## v1.4.0
 * curator :: Liveblog timelines can use a photo or a video as Primary Media.
 * bump workflow `actions/checkout` and `actions/setup-node` to latest versions.
