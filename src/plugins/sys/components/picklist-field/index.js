@@ -5,7 +5,7 @@ import useNode from '@tmz-apps/cms-js/plugins/ncr/components/useNode.js';
 const defaults = new Map;
 const picklists = new Map;
 
-export default function PicklistField({ picklist, ...rest }) {
+export default function PicklistField({ picklist, isMulti, ...rest }) {
   const nodeRef = `${APP_VENDOR}:picklist:${picklist}`;
   const { node, pbjxError } = useNode(nodeRef);
 
@@ -19,7 +19,8 @@ export default function PicklistField({ picklist, ...rest }) {
   if (!picklists.has(picklist)) {
     const options = node.get('options', []);
     const defaultValue = node.get('default_value') || undefined;
-    defaults.set(picklist, defaultValue);
+    // reuse the same array, a new one each render would restore a cleared default.
+    defaults.set(picklist, isMulti && defaultValue ? [defaultValue] : defaultValue);
 
     if (node.has('default_value') && !options.includes(defaultValue)) {
       options.unshift(defaultValue);
@@ -34,12 +35,10 @@ export default function PicklistField({ picklist, ...rest }) {
 
   return <SelectField
     {...rest}
+    isMulti={isMulti}
     options={picklists.get(picklist)}
-    // todo: fix default Value, doesn't always work and using initialValue
-    // overwrites the existing value on the form.  a form when first
-    // opened sets the default correctly but after that the default
-    // is not set.
-    /*initialValue={defaults.get(picklist)}*/
+    // todo: when the picklist is already loaded, withForm's reset on mount wipes this
+    // default unless the form skips it. initialValue would overwrite saved values.
     defaultValue={defaults.get(picklist)}
     allowOther={allowOther}
     ignoreUnknownOptions={!allowOther}

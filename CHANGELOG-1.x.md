@@ -1,6 +1,11 @@
 # CHANGELOG
 
 
+## vN.N.N
+* sys :: Fix `PicklistField` default value when using `isMulti`.
+* notify :: Fix picklist defaults in create modals and multiple FCM Topics on browser notifications.
+
+
 ## v1.4.0
 * curator :: Liveblog timelines can use a photo or a video as Primary Media.
 * bump workflow `actions/checkout` and `actions/setup-node` to latest versions.
