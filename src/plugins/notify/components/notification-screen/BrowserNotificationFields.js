@@ -8,7 +8,7 @@ export default function BrowserNotificationFields() {
     <Card>
       <CardHeader>Browser Configuration</CardHeader>
       <CardBody>
-        <PicklistField picklist="browser-notification-fcm-topics" name="fcm_topics" label="FCM Topics" />
+        <PicklistField picklist="browser-notification-fcm-topics" name="fcm_topics" label="FCM Topics" isMulti />
         <SwitchField name="require_interaction" label="Require Interaction" />
       </CardBody>
     </Card>
