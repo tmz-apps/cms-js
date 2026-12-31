@@ -30,7 +30,7 @@ export default function BatchOperationsCard(props) {
           <CreateModalButton
             text="Patch"
             color="light"
-            icon="edit"
+            icon="pencil"
             outline
             modal={PatchAssetsModal}
             modalProps={() => ({

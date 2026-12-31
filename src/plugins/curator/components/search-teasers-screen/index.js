@@ -127,11 +127,6 @@ function SearchTeasersScreen(props) {
                           </Button>
                         </Link>
                       )}
-                     <a href={nodeUrl(node, 'canonical')} target="_blank" rel="noopener noreferrer">
-                        <Button color="hover" tag="span">
-                          <Icon imgSrc="external" alt="open" />
-                        </Button>
-                      </a>
                       {canDuplicate && (
                         <Button color="hover" tag="span" onClick={handleDuplicateTeaser}>
                           <Icon imgSrc="documents" alt="copy" />

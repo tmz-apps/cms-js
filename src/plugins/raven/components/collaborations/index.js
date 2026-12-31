@@ -2,6 +2,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { Alert, Badge, Button, Card, CardBody, Table } from 'reactstrap';
+import PermalinkIcon from '@tmz-apps/cms-js/plugins/ncr/components/permalink-icon/index.js';
 import { Icon } from '@tmz-apps/cms-js/components/index.js';
 import useNode from '@tmz-apps/cms-js/plugins/ncr/components/useNode.js';
 import usePolicy from '@tmz-apps/cms-js/plugins/iam/components/usePolicy.js';
@@ -47,11 +48,7 @@ function TableRow(props) {
             </Button>
           </Link>
         )}
-        <a href={nodeUrl(node, 'canonical')} target="_blank" rel="noopener noreferrer">
-          <Button color="hover" tag="span">
-            <Icon imgSrc="external" alt="open" />
-          </Button>
-        </a>
+        <PermalinkIcon node={node} />
       </td>
     </tr>
   );

@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux';
 import { Badge, Button, Card, CardBody, CardHeader, Spinner, Table } from 'reactstrap';
 import NodeRef from '@gdbots/pbj/well-known/NodeRef.js';
 import pbjUrl from '@gdbots/pbjx/pbjUrl.js';
+import PermalinkIcon from '@tmz-apps/cms-js/plugins/ncr/components/permalink-icon/index.js';
+import getPermalink from '@tmz-apps/cms-js/plugins/ncr/getPermalink.js';
 import { Icon } from '@tmz-apps/cms-js/components/index.js';
 import useNode from '@tmz-apps/cms-js/plugins/ncr/components/useNode.js';
 import getNode from '@tmz-apps/cms-js/plugins/ncr/selectors/getNode.js';
@@ -24,7 +26,7 @@ export default function NodeStatusCard(props) {
   const status = `${node.get(statusField)}`;
   const handleStatusUpdated = props.onStatusUpdated || refreshNode;
   const isPublishable = node.schema().hasMixin('gdbots:ncr:mixin:publishable');
-  const canonicalUrl = pbjUrl(node, 'canonical');
+  const canonicalUrl = getPermalink(node);
   const previewUrl = pbjUrl(node, 'preview');
 
   return (
@@ -41,19 +43,7 @@ export default function NodeStatusCard(props) {
 
       {(canonicalUrl || previewUrl) && (
         <CardBody className="pt-3 pb-2">
-          {canonicalUrl && (
-            <a
-              href={canonicalUrl}
-              rel="noopener noreferrer"
-              style={{ textDecoration: 'none' }}
-              target="_blank"
-            >
-              <Button color="primary">
-                <Icon imgSrc="external" className="me-1" />
-                <span>View Permalink</span>
-              </Button>
-            </a>
-          )}
+          <PermalinkIcon node={node} label />
           {previewUrl && (
             <a
               href={previewUrl}
@@ -61,8 +51,7 @@ export default function NodeStatusCard(props) {
               style={{ textDecoration: 'none' }}
               target="_blank"
             >
-              <Button className="ms-2" color="secondary">
-                <Icon imgSrc="external" className="me-1" />
+              <Button tag="span" className={canonicalUrl ? 'ms-2' : undefined} color="secondary">
                 <span>Preview</span>
               </Button>
             </a>

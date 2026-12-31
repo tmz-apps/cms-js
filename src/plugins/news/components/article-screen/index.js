@@ -91,7 +91,7 @@ function ArticleScreen(props) {
               text={editMode ? 'Enter View Mode' : 'Enter Edit Mode'}
               onClick={delegate.handleSwitchMode}
               disabled={submitting || isRefreshing}
-              icon={editMode ? 'eye' : 'edit'}
+              icon={editMode ? 'eye' : 'pencil'}
               color="light"
               outline
             />

@@ -2,6 +2,7 @@
 
 
 ## vN.N.N
+* Make icons consistent across the CMS, so the eye always views in the CMS and the external icon always opens the permalink.
 * sys :: Fix `PicklistField` default value when using `isMulti`.
 * notify :: Fix picklist defaults in create modals and multiple FCM Topics on browser notifications.
 

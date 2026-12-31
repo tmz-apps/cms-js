@@ -53,9 +53,9 @@ export default function PrimaryMediaField() {
       <Label className="d-inline-block w-auto">Primary Media</Label>
       {mediaRef && (
         <>
-          <a className="d-inline-block" href={url} target="_blank" rel="noopener noreferrer">
+          <a aria-label="View primary media in CMS" className="d-inline-block" href={url} target="_blank" rel="noopener noreferrer">
             <Button color="hover" tag="span" size="sm" className="mb-1">
-              <Icon imgSrc="external" alt="view" />
+              <Icon imgSrc="eye" aria-hidden="true" />
             </Button>
           </a>
           <Badge color="light" className="text-uppercase">{videoRef ? 'Video' : 'Image'}</Badge>

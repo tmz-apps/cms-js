@@ -96,7 +96,7 @@ function ImagesTab(props) {
                     <CreateModalButton
                       text={`Patch Images (${batch.size})`}
                       color="light"
-                      icon="edit"
+                      icon="pencil"
                       size="sm"
                       modal={PatchAssetsModal}
                       modalProps={() => ({

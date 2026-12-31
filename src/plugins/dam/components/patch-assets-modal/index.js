@@ -80,7 +80,7 @@ function PatchAssetsModal(props) {
           text="Save"
           onClick={delegate.handleSave}
           disabled={submitDisabled}
-          icon="save"
+          icon="save-diskette"
           color="primary"
         />
       </ModalFooter>

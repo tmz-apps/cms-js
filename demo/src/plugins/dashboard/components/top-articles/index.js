@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button, Card, CardBody, CardHeader, Spinner, Table } from 'reactstrap';
+import PermalinkIcon from '@tmz-apps/cms-js/plugins/ncr/components/permalink-icon/index.js';
 import { Icon, Loading } from '@tmz-apps/cms-js/components/index.js';
 import usePolicy from '@tmz-apps/cms-js/plugins/iam/components/usePolicy.js';
 import nodeUrl from '@tmz-apps/cms-js/plugins/ncr/nodeUrl.js';
@@ -68,11 +69,7 @@ export default function TopArticles(props) {
                         </Button>
                       </Link>
                     )}
-                    <a href={nodeUrl(node, 'canonical')} target="_blank" rel="noopener noreferrer">
-                      <Button color="hover" tag="span">
-                        <Icon imgSrc="external" alt="open" />
-                      </Button>
-                    </a>
+                    <PermalinkIcon node={node} />
                   </td>
                 </tr>
               );

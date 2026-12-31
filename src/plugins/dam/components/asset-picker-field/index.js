@@ -88,10 +88,10 @@ export default function AssetPickerField(props) {
           <Label className="d-inline-block w-auto" htmlFor={name}>
             {label}{required && <Badge className="ms-1" color="light" pill>required</Badge>}
           </Label>
-          {assetRef && (
-            <a className="d-inline-block" href={assetUrl} target="_blank" rel="noopener noreferrer">
+          {assetUrl && (
+            <a aria-label="View asset in CMS" className="d-inline-block" href={assetUrl} target="_blank" rel="noopener noreferrer">
               <Button color="hover" tag="span" size="sm" className="mb-1">
-                <Icon imgSrc="external" alt="view" />
+                <Icon imgSrc="eye" aria-hidden="true" />
               </Button>
             </a>
           )}
