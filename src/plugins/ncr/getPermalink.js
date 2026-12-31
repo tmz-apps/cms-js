@@ -2,7 +2,12 @@ import pbjUrl from '@gdbots/pbjx/pbjUrl.js';
 import NodeStatus from '@gdbots/schemas/gdbots/ncr/enums/NodeStatus.js';
 
 export default function getPermalink(node) {
-  if (!node || node.get('status') === NodeStatus.DELETED) {
+  if (!node) {
+    return null;
+  }
+
+  // The front end can't find deleted nodes by slug.
+  if (node.get('status') === NodeStatus.DELETED) {
     return null;
   }
 
