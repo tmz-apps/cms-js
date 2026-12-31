@@ -1,6 +1,10 @@
 # CHANGELOG
 
 
+## vN.N.N
+* Make icons consistent across the CMS, so the eye always views in the CMS and the external icon always opens the permalink.
+
+
 ## v1.4.0
 * curator :: Liveblog timelines can use a photo or a video as Primary Media.
 * bump workflow `actions/checkout` and `actions/setup-node` to latest versions.
